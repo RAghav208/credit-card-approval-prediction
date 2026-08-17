@@ -68,13 +68,16 @@ scripts/
 
 notebooks/               the narrative, importing from the package
 data/raw/                crx.data and crx.names, unmodified from UCI
-outputs/                 figures and results.json
-report/, presentation/   generated deliverables
 ```
 
+Generated artefacts are not committed. `outputs/` (figures and `results.json`), `report/`
+and `presentation/` are all rebuilt from source by the scripts above — run `run_analysis.py`
+first, since every document builder reads `outputs/results.json`.
+
 The notebook imports from `src/` rather than repeating the logic, so there is one source of
-truth. Every document builder reads `outputs/results.json`, so no number in the report or
-slides is typed in by hand.
+truth, and no number in the report or slides is typed in by hand. The committed notebook
+keeps its executed outputs, so the figures and results are visible on GitHub without running
+anything.
 
 ## Running it
 
@@ -93,6 +96,12 @@ To rebuild the notebook with its narrative and outputs:
 
 ```bash
 .venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/credit_card_approval.ipynb
+```
+
+To rebuild the report and slide deck (needs `pip install -e ".[docs]"`):
+
+```bash
+.venv/bin/python scripts/build_report.py && .venv/bin/python scripts/build_slides.py
 ```
 
 ## Method

@@ -8,3 +8,8 @@ dist/
 .DS_Store
 .claude/
 data/raw/credit_approval.zip
+
+# generated artefacts — rebuild with scripts/run_analysis.py
+outputs/
+report/
+presentation/
