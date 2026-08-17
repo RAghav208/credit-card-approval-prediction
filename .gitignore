@@ -13,3 +13,6 @@ data/raw/credit_approval.zip
 outputs/
 report/
 presentation/
+
+# document-production tooling — not part of the analysis
+scripts/build_*.py

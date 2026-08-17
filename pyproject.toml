@@ -16,7 +16,6 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-docs = ["python-docx", "python-pptx", "pillow"]
 notebook = ["jupyter", "nbformat", "nbconvert", "ipykernel"]
 
 [tool.setuptools.packages.find]
